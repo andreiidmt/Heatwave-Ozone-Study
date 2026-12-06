@@ -67,3 +67,16 @@ O3_THRESHOLD_WHO = 100
 # Bootstrap for confidence intervals
 N_BOOTSTRAP = 2000
 BOOTSTRAP_SEED = 42
+
+# Ozone and all-cause mortality: Orellano et al. 2020, Environment International 142, 105876,
+# RR per 10 µg/m³ of MDA8 ozone (short-term exposure)
+O3_RR_PER_10 = 1.0043
+O3_RR_PER_10_CI = (1.0034, 1.0052)
+
+# Weekly deaths. Heatwave excess is estimated against the same year's other weeks
+# (a level per year), not against a 2015-2019 trend: that trend puts 2023-2025 deaths
+# 5-9% too high all year (shrinking population, post-COVID), and 2020-2021 carry COVID waves.
+MORTALITY_REFERENCE_MONTHS = [4, 5, 6, 7, 8, 9, 10]   # weeks used to fit each year's level
+MORTALITY_MAIN_YEARS = [2022, 2023, 2024, 2025]       # main scenario: without the COVID summers
+MORTALITY_LAG_WEEKS = 1
+N_SIMULATIONS = 10000
