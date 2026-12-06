@@ -60,6 +60,9 @@ CITY_BOXES = {
 # (product guidance: qa >= 0.75 for NO2, qa >= 0.5 for HCHO)
 S5P_MIN_QA = {"L2__NO2___": 75, "L2__HCHO__": 50}
 
+# Minimum share of a city box with valid satellite pixels for a day to count
+S5P_MIN_BOX_COVERAGE = 0.25
+
 # Ozone thresholds (MDA8, µg/m³): EU target value (main) and WHO 2021 guideline (sensitivity)
 O3_THRESHOLD_EU = 120
 O3_THRESHOLD_WHO = 100
