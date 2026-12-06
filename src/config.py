@@ -16,6 +16,8 @@ EXCLUDED_STATION_SUMMERS = {
     ("RO0065A", 2024): "reads ~25-30 µg/m³ low vs RO0229A and RO0072A; ~10 µg/m³ late Sep",
     ("RO0071A", 2024): "reads ~40-60 µg/m³ low May-Jul; poor agreement with other stations",
     ("RO0075A", 2024): "reads ~50 µg/m³ low vs RO0232A Jun-Jul",
+    ("RO0074A", 2025): "no longer follows CAMS (r = 0.19 vs 0.81-0.95 before); MDA8 ~10 µg/m³ mid-July",
+    ("RO0075A", 2025): "no longer follows CAMS (r = 0.06 vs 0.85-0.98 before); reads ~40 µg/m³ low",
 }
 #Exclude summers with a MDA8 share of valid days of less than 75%
 MIN_MDA_VALIDITY = 0.75
