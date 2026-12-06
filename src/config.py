@@ -49,3 +49,13 @@ STATIONS_COORDINATES = {
 
 # Area read from Sentinel-5P: both cities and their surroundings (lon_min, lat_min, lon_max, lat_max)
 S5P_BOX = (23.3, 44.0, 26.6, 47.0)
+
+# City boxes for the satellite averages (lon_min, lat_min, lon_max, lat_max)
+CITY_BOXES = {
+    "bucharest": (25.9, 44.3, 26.3, 44.6),
+    "cluj": (23.4, 46.7, 23.8, 46.85),
+}
+
+# Sentinel-5P quality filters, on the files' 0-100 qa_value scale
+# (product guidance: qa >= 0.75 for NO2, qa >= 0.5 for HCHO)
+S5P_MIN_QA = {"L2__NO2___": 75, "L2__HCHO__": 50}
