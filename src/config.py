@@ -46,3 +46,6 @@ STATIONS_COORDINATES = {
     "RO0075A": {"lat": 46.7654, "lon": 23.5503},
     "RO0232A": {"lat": 46.8439, "lon": 23.7758},
 }
+
+# Area read from Sentinel-5P: both cities and their surroundings (lon_min, lat_min, lon_max, lat_max)
+S5P_BOX = (23.3, 44.0, 26.6, 47.0)
