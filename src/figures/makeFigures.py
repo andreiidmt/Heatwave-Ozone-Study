@@ -457,7 +457,7 @@ def fig5_result_y():
         top.text(x, y + 0.02, f"about {r['ozone_deaths']:.0f} deaths", va="bottom", fontsize=12,
                  fontweight="bold", color=INK)
         top.text(x, y + 0.08, f"probably between {r['ozone_deaths_ci_low']:.0f} and {r['ozone_deaths_ci_high']:.0f};  "
-                 f"{100 * r['af_ozone']:.2f}% of about {round(r['deaths_on_heatwave_days'], -1):,.0f} deaths "
+                 f"{100 * r['af_ozone']:.2f}% of about {round(r['deaths_on_heatwave_days'], -1):,.0f} estimated deaths "
                  f"on {r['heatwave_days']} heatwave days", va="top", fontsize=9.5, color=INK_2)
     top.set_xlim(0, 200)
     top.set_xticks(range(0, 101, 25))
@@ -509,7 +509,7 @@ def fig5_result_y():
         ax.tick_params(axis="y", length=0)
         ax.spines["left"].set_visible(False)
 
-    fig.suptitle(f"Deaths linked to the extra ozone on heatwave days: about "
+    fig.suptitle(f"Estimated deaths linked to the extra ozone on heatwave days: about "
                  f"{main.loc['bucharest', 'ozone_deaths']:.0f} in Bucharest, {main.loc['cluj', 'ozone_deaths']:.0f} in Cluj",
                  x=0.125, y=1.16, ha="left", fontweight="bold", fontsize=13)
     rr_pct = 100 * (cfg.O3_RR_PER_10 - 1)
