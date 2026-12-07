@@ -119,7 +119,7 @@ def fig1_station_quality():
     fig.suptitle(f"Most station summers agree closely with the air-quality model; {len(bad) + len(short)} were left out",
                  x=0.125, y=1.14, ha="left", fontweight="bold", fontsize=13)
     fig.text(0.125, 0.94, textwrap.fill(
-        "Each tile is one ozone station in one summer (May–September). We compared its daily ozone with CAMS, a "
+        "Each tile is one ozone station in one summer (May–September). I compared its daily ozone with CAMS, a "
         "European computer model of air quality. Agreement (correlation) = how closely the station's day-to-day ups "
         "and downs follow the model: 1 = perfectly, 0 = not at all. Kept summers: "
         f"{kept['correlation'].min():.2f} to {kept['correlation'].max():.2f}; left out for quality: "

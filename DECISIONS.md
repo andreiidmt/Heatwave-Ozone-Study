@@ -22,7 +22,7 @@ I follow the EU rules: average the hourly values over every 8-hour window (it ne
 
 ## Throwing out bad station data
 
-This was the biggest surprise of the project. Some station data marked as "verified" by the EEA was clearly broken. I first spotted it by plotting the stations of a city on top of each other, then confirmed it two ways: against a rural station (RO0072A) and against the CAMS air-quality model, which acts as an independent referee.
+This was the biggest surprise of the project. Some station data marked as "verified" by the EEA was clearly broken. I first spotted it by plotting the stations of a city on top of each other, then confirmed it two ways: against a rural station (RO0072A) and against the CAMS air-quality model, which acts as a referee (not a fully independent one, since it may use some station data itself).
 
 | Station | Summer | What was wrong |
 |---|---|---|
