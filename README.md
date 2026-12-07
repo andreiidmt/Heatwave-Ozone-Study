@@ -17,7 +17,7 @@ Ozone near the ground isn't the "good" ozone layer up high. It's a pollutant tha
 
 Days above the EU target value (120 µg/m³) happen about 5–6 times more often during heatwaves. Cluj's numbers are shakier because it only has about 35 heatwave days with ozone data.
 
-**The satellite data (Sentinel-5P) fit this picture:** on heatwave days formaldehyde (HCHO), which forms when VOCs (including those from vegetation) are oxidised in the air, is about 40–45% higher, in and around both cities. NO₂ (mostly from traffic) is a bit higher (10–14%), mainly inside the cities. Bucharest has about 1.8× the NO₂ of Cluj, so it has more of one of ozone's two ingredients when the heat comes. One catch: the satellite can only see on clear days, and heatwave days are clear far more often (about 93% vs 63–77% of other days), so this really compares hot clear days with the other days it could see.
+**The satellite data (Sentinel-5P) fit this picture:** on heatwave days formaldehyde (HCHO), which forms when VOCs (including those from vegetation) are oxidised in the air, is about 40–45% higher, in and around both cities. NO₂ (mostly from traffic) is a bit higher (10–14%), mainly inside the cities. Bucharest has about 1.8× the NO₂ of Cluj, so it has more of one of ozone's two ingredients when the heat comes. One catch: the satellite can only see on clear days, and heatwave days are clear far more often (usable on 91–93% of heatwave days vs 63–77% of other days), so this really compares hot clear days with the other days it could see.
 
 **Deaths** (summers 2022–2025; 2020–2021 left out because of COVID): using a published risk estimate for ozone and deaths, the extra ozone on heatwave days is estimated to be linked to **about 71 deaths in Bucharest** (49–97) and **about 6 in Cluj county** (2–10). These are estimates, not people counted one by one. In Cluj they equal about 3% of the extra deaths during heatwave weeks (anywhere from 0.3% to 19%); that share is a ratio of two separate estimates. For Bucharest I can't give a share: the extra deaths in heatwave weeks couldn't be told apart from normal variation. The Cluj deaths are for the whole county while the ozone is measured in and around the city, so the 6 assumes the city's ozone rise applies to the whole county.
 
@@ -107,7 +107,8 @@ data/            not in git; rebuilt by the scripts
   raw/           downloads, never edited by hand
   processed/     one clean table per source
   derived/       tables built by the analysis (heatwave calendar, weekly deaths model, satellite maps)
-results/         the final numbers as CSV (X, Y, satellite composites, station vs CAMS)
+results/         the final numbers as CSV (X, Y, satellite composites, station vs CAMS,
+                 and the satellite clear-sky checks)
 figures/         the PNG figures for the paper and poster
 DECISIONS.md     every choice I made along the way, and why
 ```

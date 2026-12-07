@@ -63,6 +63,9 @@ S5P_MIN_QA = {"L2__NO2___": 75, "L2__HCHO__": 50}
 # Minimum share of a city box with valid satellite pixels for a day to count
 S5P_MIN_BOX_COVERAGE = 0.25
 
+# Stricter cloud rules for the satellite coverage check (share of the city box that must be valid)
+S5P_COVERAGE_CHECKS = [0.25, 0.50, 0.75, 0.90]
+
 # Ozone thresholds (MDA8, µg/m³): EU target value (main) and WHO 2021 guideline (sensitivity)
 O3_THRESHOLD_EU = 120
 O3_THRESHOLD_WHO = 100

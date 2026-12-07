@@ -8,8 +8,14 @@ minus other days within each summer, summers weighted by their heatwave days (as
 Maps (per city and gas): the same within-summer difference for every pixel of the S5P window,
 using that city's heatwave days; pixels with < 10 valid heatwave days are left empty.
 
+Clear-sky checks (heatwave days are clearer, so the satellite sees more of them):
+- availability: share of days with a usable view, heatwave vs other days, per city, gas and summer;
+- coverage check: the heatwave-vs-other difference when more of the city box must be cloud-free.
+Neither uses the random generator, so the main table and the maps are not affected.
+
 Values in µmol/m² (the products deliver mol/m²).
-Outputs: results/satelliteComposites.csv, data/derived/satelliteMaps.npz
+Outputs: results/satelliteComposites.csv, results/satelliteAvailability.csv,
+         results/satelliteCoverageCheck.csv, data/derived/satelliteMaps.npz
 """
 import warnings
 from pathlib import Path
@@ -24,6 +30,8 @@ S5P_TABLE = Path("data/processed/sentinel5p/sentinel5p.parquet")
 S5P_GRIDS = Path("data/processed/sentinel5p/grids.npz")
 HEATWAVE_FILE = Path("data/derived/heatwaves.parquet")
 OUT_TABLE = Path("results/satelliteComposites.csv")
+OUT_AVAILABILITY = Path("results/satelliteAvailability.csv")
+OUT_COVERAGE = Path("results/satelliteCoverageCheck.csv")
 OUT_MAPS = Path("data/derived/satelliteMaps.npz")
 
 GASES = ["no2", "hcho"]
@@ -89,6 +97,41 @@ def composite_map(stack, dates, heatwave_dates):
     return diff, other, weight
 
 
+# ---------- clear-sky checks -------------------------------------------------------
+
+def availability(table, box_pixels):
+    """Share of days with a usable satellite view, heatwave vs other days, per city, gas and summer."""
+    rows = []
+    for city, df in table.groupby("city"):
+        for gas in GASES:
+            usable = df[f"n_px_{gas}"] >= cfg.S5P_MIN_BOX_COVERAGE * box_pixels[city]
+            for year, part in [("all", df)] + list(df.groupby("year")):
+                ok, hw = usable[part.index], part["is_heatwave"]
+                rows.append({"city": city, "gas": gas, "year": year,
+                             "heatwave_days": int(hw.sum()), "heatwave_usable": int(ok[hw].sum()),
+                             "other_days": int((~hw).sum()), "other_usable": int(ok[~hw].sum())})
+    out = pd.DataFrame(rows)
+    out["heatwave_usable_share"] = out["heatwave_usable"] / out["heatwave_days"]   # empty if no heatwave days
+    out["other_usable_share"] = out["other_usable"] / out["other_days"]
+    return out
+
+
+def coverage_check(table, box_pixels):
+    """The heatwave-vs-other difference when more of the city box must be cloud-free."""
+    rows = []
+    for city, df in table.groupby("city"):
+        for gas in GASES:
+            for threshold in cfg.S5P_COVERAGE_CHECKS:
+                d = df[df[f"n_px_{gas}"] >= threshold * box_pixels[city]].copy()
+                d[gas] = d[gas] * TO_UMOL
+                diff, pct, _, _ = within_summer_diff(d, gas)
+                rows.append({"city": city, "gas": gas, "min_box_coverage": threshold,
+                             "diff_umol_m2": diff, "diff_pct": pct,
+                             "n_heatwave_days": int(d["is_heatwave"].sum()),
+                             "n_other_days": int((~d["is_heatwave"]).sum())})
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     heatwaves = pd.read_parquet(HEATWAVE_FILE)[["city", "date", "is_heatwave"]]
     table = pd.read_parquet(S5P_TABLE).merge(heatwaves, on=["city", "date"], how="left", validate="one_to_one")
@@ -119,6 +162,13 @@ if __name__ == "__main__":
     OUT_TABLE.parent.mkdir(parents=True, exist_ok=True)
     results.to_csv(OUT_TABLE, index=False)
     print(results.round(2).to_string(index=False))
+
+    # clear-sky checks
+    box_pixels = {city: box_mask(box).sum() for city, box in cfg.CITY_BOXES.items()}
+    availability(table, box_pixels).to_csv(OUT_AVAILABILITY, index=False)
+    coverage = coverage_check(table, box_pixels)
+    coverage.to_csv(OUT_COVERAGE, index=False)
+    print(coverage.round(2).to_string(index=False))
 
     # maps
     grids = np.load(S5P_GRIDS)
