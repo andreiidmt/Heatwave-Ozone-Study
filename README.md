@@ -17,11 +17,11 @@ Ozone near the ground isn't the "good" ozone layer up high. It's a pollutant tha
 
 Days above the EU target value (120 µg/m³) happen about 5–6 times more often during heatwaves. Cluj's numbers are shakier because it only has about 35 heatwave days with ozone data.
 
-**The satellite (Sentinel-5P) shows why:** on heatwave days formaldehyde (HCHO, a sign of gases from plants reacting in the air) goes up by about 45% across the whole region. NO₂ (mostly traffic) goes up a bit (10–14%), and mainly inside the cities. Bucharest has about 1.8× the NO₂ of Cluj, so it has more "fuel" for ozone when the heat comes.
+**The satellite data (Sentinel-5P) fit this picture:** on heatwave days formaldehyde (HCHO), which forms when VOCs (including those from vegetation) are oxidised in the air, is about 40–45% higher, in and around both cities. NO₂ (mostly from traffic) is a bit higher (10–14%), mainly inside the cities. Bucharest has about 1.8× the NO₂ of Cluj, so it has more of one of ozone's two ingredients when the heat comes. One catch: the satellite can only see on clear days, and heatwave days are clear far more often (about 93% vs 63–77% of other days), so this really compares hot clear days with the other days it could see.
 
-**Deaths** (summers 2022–2025; 2020–2021 left out because of COVID): using a published estimate of how ozone and deaths are linked, the extra ozone on heatwave days is linked to **about 71 deaths in Bucharest** (49–97) and **about 6 in Cluj county** (2–10). In Cluj that's about 3% of the extra deaths during heatwave weeks (but anywhere from 0.3% to 19%). For Bucharest I can't give a share: the extra deaths in heatwave weeks couldn't be told apart from normal variation.
+**Deaths** (summers 2022–2025; 2020–2021 left out because of COVID): using a published risk estimate for ozone and deaths, the extra ozone on heatwave days is estimated to be linked to **about 71 deaths in Bucharest** (49–97) and **about 6 in Cluj county** (2–10). These are estimates, not people counted one by one. In Cluj they equal about 3% of the extra deaths during heatwave weeks (anywhere from 0.3% to 19%); that share is a ratio of two separate estimates. For Bucharest I can't give a share: the extra deaths in heatwave weeks couldn't be told apart from normal variation. The Cluj deaths are for the whole county while the ozone is measured in and around the city, so the 6 assumes the city's ozone rise applies to the whole county.
 
-All of this is about associations, not proof of cause. The "71 deaths" is an estimate, not a count of people.
+All of this is about associations, not proof of cause.
 
 ## The data (no accounts needed for any of it)
 
@@ -38,13 +38,31 @@ The EEA and Eurostat data can get revised over time, so if you re-download you m
 
 ## How to run it
 
-You need Python (I used 3.14) and the packages in `requirements.txt`:
+### The quick way: one command
+
+You need Python (I used 3.14). From the project folder:
 
 ```
 python -m pip install -r requirements.txt
+python -m src.runAll
 ```
 
-Then run the scripts from the project folder, in this order. Each one reads what the previous ones saved.
+That's it. It downloads the data, cleans it, runs the analysis and redraws the figures, in the right order, and stops with a clear message if a step fails. The first run takes roughly 30 minutes (most of it is the Sentinel-5P download, about 1 GB of traffic). After that the data stays on disk and a rerun takes about 6 minutes.
+
+A few options:
+
+```
+python -m src.runAll --dry-run          # show what would run, without running anything
+python -m src.runAll --force-download   # download everything again
+```
+
+Downloads are skipped when their `data/raw/` folder already has files. Be careful with `--force-download`: the sources can be updated (Eurostat's 2024–2025 deaths were still provisional when I downloaded them), so you might get slightly different numbers than mine.
+
+When it's done, the numbers are in `results/` and the figures in `figures/`.
+
+### The long way: step by step
+
+If you want to see what happens at each stage, or rerun just one part, these are the steps `runAll` goes through. Run them from the project folder, in this order; each one reads what the previous ones saved.
 
 ```
 # 1. download (only needed once; the EEA and Sentinel-5P scripts skip files that already exist)
@@ -78,10 +96,12 @@ All the settings (years, months, stations, thresholds, the exclusion list and so
 
 ```
 src/
+  runAll.py      runs the whole pipeline in one go
   config.py      all settings in one place
   download/      scripts that fetch the raw data
   ingest/        turn each raw source into one clean table
-  analysis/      heatwaves, the CAMS check, results X and Y, satellite composites
+  analysis/      heatwaves, the CAMS check, satellite composites, resultX.py (ozone rise on
+                 heatwave days) and resultY.py (deaths linked to it)
   figures/       draws the figures (only reads finished results, never recomputes)
 data/            not in git; rebuilt by the scripts
   raw/           downloads, never edited by hand

@@ -10,7 +10,7 @@ A study like this is mostly a long chain of small choices. Here they all are, so
 
 Only **urban or suburban "background" stations**, meaning not right next to busy roads or factories. Fresh traffic exhaust actually eats ozone locally, so traffic stations would give a distorted picture. I took the station types and coordinates from the EEA station metadata (Zenodo record 17085064).
 
-- Bucharest: RO0065A, RO0071A, RO0229A
+- Bucharest: RO0065A, RO0071A, RO0229A (RO0071A is suburban, in Măgurele just south of the city)
 - Cluj-Napoca: RO0074A, RO0075A, RO0232A (RO0232A is suburban, about 16 km east of the centre)
 
 ## How ozone is measured (MDA8)
@@ -66,19 +66,27 @@ Why not just average the city's stations each day? Because the set of working st
 
 ## Result Y: deaths linked to the extra ozone
 
+Result Y involves three different numbers, and it's easy to mix them up:
+- **Ozone-linked deaths** (71 / 6): the published risk estimate × the ozone rise from result X × the deaths on heatwave days. Estimated, not counted.
+- **Heatwave extra deaths** (391 / 177): how many more people died in heatwave weeks than in the same year's other weeks, from the weekly death counts.
+- **Ozone share (Y):** the first divided by the second, reported only when the second is clearly above zero.
+
 **How ozone and deaths are linked:** I use Orellano et al. 2020 (Environment International 142, 105876), where each extra 10 µg/m³ of daily maximum 8-hour ozone is linked to 0.43% more deaths (range 0.34–0.52%). I checked that this is for the same ozone measure (MDA8). I don't estimate this from my own data; four summers in two cities is far too little.
 
 **Deaths linked to the extra ozone** = that percentage, applied to the ozone increase from result X, applied to the deaths on heatwave days.
 
 **Extra deaths during heatwaves.** My first try compared each week with a 2015–2019 trend. It failed: deaths in 2023–2025 sit 5–9% below that trend all year round (fewer people, and COVID took many of the frailest earlier), so heatwave weeks looked like they had *fewer* deaths than normal. So instead I compare heatwave weeks with the **other April–October weeks of the same year**. Every year gets its own level, and a "heatwave week" is a week with a heatwave day plus the week after.
 
-**2022–2025 is the main period.** The COVID waves of 2020–2021 make weekly deaths jump around too much to see a heatwave effect. The 2020–2025 numbers are still in `results/resultY.csv` as a check.
+**Daily ozone vs weekly deaths.** Eurostat only gives deaths per week, while heatwaves and ozone are daily. I never turn ozone into weekly values. Instead, I estimate the deaths on heatwave days as each week's deaths × (heatwave days in that week ÷ 7), which assumes deaths are spread evenly over the week. Weekly data simply can't tell how many deaths fell on the heatwave days themselves. How wrong can that be? Even if all the extra deaths of those weeks had fallen on heatwave days, the ozone-linked deaths would go from about 71 to about 81 in Bucharest and from about 6 to about 8 in Cluj, still inside the ranges I give. The lag (a heatwave week plus the week after) was fixed beforehand, not tested. And the two halves of the share cover different windows: ozone-linked deaths are on heatwave days, while the extra deaths are over heatwave weeks plus the following week.
 
-**A rule I fixed before running it:** if the range of extra deaths includes zero, I don't report the ozone share as a percentage. That's what happened for Bucharest, so there's no share for Bucharest. The 71 ozone-linked deaths still stand, because they don't depend on that count.
+**2022–2025 is the main period.** The COVID waves of 2020–2021 make weekly deaths about four times more irregular, too much to see a heatwave effect. I checked it anyway: with 2020–2021 included, the extra deaths in heatwave weeks can't be told apart from zero in *either* city (Cluj: −137 to +328), so neither gets a share, and the ozone-linked deaths become about 80 and 7. Those numbers are in `results/resultY.csv` too.
+
+**A rule I fixed before running it:** if the range of extra deaths includes zero, I don't report the ozone share as a percentage. That's what happened for Bucharest, so there's no share for Bucharest. The 71 ozone-linked deaths are still reported, because they don't depend on that count.
 
 Things to keep in mind:
 - The ozone increase comes from 2020–2025, while the deaths are from 2022–2025. The increase is a property of heatwave days, and it's best estimated from all six summers.
-- The Cluj deaths are for the whole county (RO113), while the ozone is measured in and around the city.
+- The Cluj deaths are for the whole county (RO113), while the ozone is measured in and around Cluj-Napoca, so the 6 assumes the city's ozone rise applies to the whole county.
+- The Bucharest deaths are for the municipality (RO321), but one of its three stations, RO0071A, is in Măgurele (Strada Atomiștilor 407), in Ilfov county just south of the city. So part of Bucharest's ozone comes from just outside the area whose deaths I use.
 - The 2024–2025 death counts were still provisional.
 
 ## The satellite part
@@ -88,6 +96,8 @@ Things to keep in mind:
 - **Quality filter:** NO₂ pixels need `qa_value` ≥ 0.75 and HCHO ≥ 0.5, following the product guidance. A day only counts for a city if at least 25% of its box has valid pixels; otherwise it's mostly clouds.
 - **City boxes:** Bucharest 25.9–26.3 °E × 44.3–44.6 °N, Cluj 23.4–23.8 °E × 46.7–46.85 °N.
 - **Comparison:** heatwave vs other days within each summer, the same idea as result X. On the maps, a pixel needs at least 10 valid heatwave days.
+- **What HCHO tells us:** it isn't a direct measure of plant emissions. It forms when VOCs (from vegetation and other sources) are oxidised, so higher HCHO is *consistent with* more VOC chemistry, including more from plants in the heat.
+- **Clear-sky bias:** the satellite only sees through clear sky, and heatwave days are clearer. It had a usable view on about 93% of heatwave days vs 63–77% of other days (Bucharest NO₂ 93% vs 74%, HCHO 93% vs 77%; Cluj NO₂ 93% vs 63%, HCHO 91% vs 68%). Comparing within each summer doesn't remove this. When I require more of the city box to be cloud-free (50%, 75% or 90% instead of 25%), the HCHO rise drops from about 45% to 38–43%, while NO₂ barely moves. So partly cloudy days pull the comparison a little, but the effect stays. Fully cloudy days are never seen, so I can't say which way they'd push it. Fair wording: hot clear days compared with the other days the satellite could see.
 - **Gaps:** 3 NO₂ days and 32 HCHO days had no usable data. I checked and they're gaps in the source data, not in my script.
 
 ## Why no accounts anywhere
